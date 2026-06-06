@@ -1,0 +1,8 @@
+{
+  "name": "রূপকথা হ্যান্ডমেড ডিজাইন",
+  "description": "চুমকি, পুঁতি ও হাতে তৈরি সৌন্দর্যের প্রিমিয়াম কালেকশন - হেয়ার ব্যান্ড, ক্লিপ এবং কাস্টম ড্রেস ডেকোরেশন।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Hind Siliguri", "Inter", sans-serif;
+  
+  --color-primary: #BC4B51;
+  --color-primary-dark: #A63D42;
+  --color-accent: #E5A1A1;
+  --color-surface: #FFF9F8;
+  --color-ink: #332D2B;
+  --color-ink-light: #706663;
+  --color-border: #F5E8E5;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    @apply bg-white text-[var(--color-ink)] overflow-x-hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight text-[var(--color-ink)];
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-15;
+  }
+
+  .btn-premium {
+    @apply relative overflow-hidden transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .input-premium {
+    @apply w-full px-6 py-5 rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-border)] focus:border-primary focus:outline-none transition-all text-sm placeholder:opacity-50;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .premium-label {
+    @apply text-[10px] font-bold uppercase tracking-[0.2em] text-[#BCAAA4];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: white;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E0D7D0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.img-hover-zoom {
+  @apply overflow-hidden rounded-[4px];
+}
+
+.img-hover-zoom img {
+  @apply transition-transform duration-1000 ease-out;
+}
+
+.img-hover-zoom:hover img {
+  @apply scale-110;
+}
